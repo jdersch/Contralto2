@@ -758,6 +758,8 @@ https://github.com/flibitijibibo/SDL2-CS.
 
 PDF generation is provided by the iText7 library, see: https://github.com/itext.
 
+Absolutely no AI was used in the research and development of this emulator.
+
 And of course: Thanks to all of the PARC engineers who designed and built the Alto,
 its software, and the future.
 

@@ -125,6 +125,7 @@ namespace Contralto
             BootFile = 0;
 
             SystemType = SystemType.OneKRom;
+            MemorySize = 4;
 
             FullScreenStretch = true;
             DisplayScale = 1;
@@ -156,6 +157,7 @@ namespace Contralto
             HostPacketInterfaceName = config.HostPacketInterfaceName;
             HostPacketInterfaceType = config.HostPacketInterfaceType;
             KioskMode = config.KioskMode;
+            MemorySize = config.MemorySize;
             PageRasterOffsetX = config.PageRasterOffsetX;
             PageRasterOffsetY = config.PageRasterOffsetY;
             PauseWhenNotActive = config.PauseWhenNotActive;
@@ -233,6 +235,11 @@ namespace Contralto
         /// The type of Alto system to emulate
         /// </summary>
         public SystemType SystemType;
+
+        /// <summary>
+        /// Memory size in 64KW banks
+        /// </summary>
+        public int MemorySize;
 
         /// <summary>
         /// The currently loaded image for Drive 0

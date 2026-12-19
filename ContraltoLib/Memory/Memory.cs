@@ -55,6 +55,8 @@ namespace Contralto.Memory
             Reset();
         }
 
+        public int Size => _mem.Length;
+
         /// <summary>
         /// The top address of main memory (above which lies the I/O space)
         /// </summary>
@@ -84,6 +86,11 @@ namespace Contralto.Memory
             _xmBanks = new ushort[16];
             _xmBanksAlternate = new int[16];
             _xmBanksNormal = new int[16];
+        }
+
+        public void DebugRead(ushort[] dest, int offset, int count)
+        {
+            Array.Copy(_mem, offset, dest, 0, count);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]

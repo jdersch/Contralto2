@@ -140,9 +140,10 @@ namespace Contralto.Memory
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Clock()
         {
-            _memoryCycle++;
+
             if (_memoryOperationActive)
-            {                  
+            {
+                _memoryCycle++;
                 if (_systemType == SystemType.AltoI)
                 {
                     ClockAltoI();

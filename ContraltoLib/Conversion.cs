@@ -29,6 +29,11 @@ namespace Contralto
             return Convert.ToString(i, 8);
         }
 
+        public static string ToOctal(uint u)
+        {
+            return Convert.ToString(u, 8);
+        }
+
         public static string ToOctal(sbyte s)
         {
             if (s < 0)
@@ -44,7 +49,7 @@ namespace Contralto
         public static string ToOctal(int i, int digits)
         {
             string octalString = Convert.ToString(i, 8);
-            return new String('0', digits - octalString.Length) + octalString;
+            return new String('0', Math.Max(0, digits - octalString.Length)) + octalString;
         }
 
         /// <summary>

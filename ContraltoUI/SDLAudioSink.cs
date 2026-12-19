@@ -3,10 +3,10 @@ using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using Contralto.IO;
 using Contralto.Logging;
-using SDL2;
 
 namespace ContraltoUI
 {
+    /*
     public class SDLAudioSink : IAudioSink
     {
         public SDLAudioSink()
@@ -101,5 +101,5 @@ namespace ContraltoUI
         // problems when the GC runs.
         //
         private SDL.SDL_AudioCallback _audioCallback;
-    }
+    } */
 }

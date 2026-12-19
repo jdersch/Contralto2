@@ -21,29 +21,23 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 using System;
-
-using Avalonia;
-using Avalonia.ReactiveUI;
 using ContraltoUI;
 
 namespace Contralto;
 
 class Program
 {
-    // Initialization code. Don't use any Avalonia, third-party APIs or any
-    // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
-    // yet and stuff might break.
-    [STAThread]
+    //[STAThread]
     public static void Main(string[] args)
     {
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
-    }
+        Configuration config = new Configuration();
+        AltoSystem system = new AltoSystem(config);
 
-    // Avalonia configuration, don't remove; also used by visual designer.
-    public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
-            .UsePlatformDetect()
-            .UseReactiveUI()
-            .LogToTrace();
+        MainWindow window = new MainWindow(system);
+
+        // returns when window closes
+        window.Show();
+
+    }
 
 }

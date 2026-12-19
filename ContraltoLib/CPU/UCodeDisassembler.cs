@@ -36,7 +36,7 @@ namespace Contralto.CPU
         /// <param name="instruction">The microinstruction to disassemble</param>
         /// <param name="task">The task to interpret the microinstruction for</param>
         /// <param name="constantROM">The constants to use in this disassembly</param>
-        public static string DisassembleInstruction(MicroInstruction instruction, TaskType task, ushort[] constantROM)
+        public static string DisassembleInstruction(MicroInstruction instruction, TaskType task, ControlROM controlROM)
         {            
             StringBuilder disassembly = new StringBuilder();
 
@@ -93,7 +93,7 @@ namespace Contralto.CPU
                 instruction.F2 == SpecialFunction2.Constant)
             {
                 source += String.Format("C({0})",
-                    Conversion.ToOctal(constantROM[(instruction.RSELECT << 3) | ((uint)instruction.BS)]));
+                    Conversion.ToOctal(controlROM.ConstantROM[(instruction.RSELECT << 3) | ((uint)instruction.BS)]));
             }
 
             switch (instruction.ALUF)
@@ -550,7 +550,7 @@ namespace Contralto.CPU
                     return "OrbitControl<- ";
 
                 case OrbitF2.OrbitROSCommand:
-                    return "OrbitROSCommand<- ";                
+                    return "OrbitROSCommand<- ";
 
                 default:
                     return String.Format("Orbit F2 {0}", Conversion.ToOctal((int)of2));
